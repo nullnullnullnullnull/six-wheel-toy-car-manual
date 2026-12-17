@@ -192,7 +192,6 @@ const boards={
   ['battery','手柄电池',112.959,28.8,'将手柄电池的双针插头对准充电口右侧的白色插座，从手柄上沿插入。请使用配套电池，插入前请核对正负极。','screens-4','查看电量和充电状态','J102'],
   ['light','状态灯',85.25,45.3,'屏幕左侧的灯会提示当前状态。蓝灯表示已连接、等你启动，绿灯表示正在驾驶。亮红灯时请先确认小车停稳，再看首页提示。','remote-signals','查看所有灯色'],
   ['sound','提示音',58.6,35.275,'手柄会在开始驾驶、停车或发生故障时发出提示音。前方离障碍物太近时，也可能连续短响。可在「设置」里打开或关闭提示音。','screens-11-27','调整提示音'],
-  ['spare','手柄 J1',88.984,21.549,'无需接线。',null,null,'J1'],
   ['display','屏幕连接',110.534,41.349,'无需接线。',null,null,'J301']
  ]},
  mainboard:{title:'车身主板',box:[98,108,74,55],parts:[
@@ -209,7 +208,6 @@ const boards={
   ['servo','舵机',164.9,125.85,'主板右边向外的三针插座，接配套舵机。没有舵机就留空。小车靠左右两组轮子转向，手柄没有单独的舵机控制项。','drive-3','查看原地转向','J3'],
   ['lights','车身灯带',117.55,154.25,'下沿、充电口左侧的三针插座，接车身灯带的输入线。等手柄显示「未使能」，再进入「灯光」调整颜色和亮度。','screens-10','试着调灯','J13'],
   ['usb','车身充电口',135,157.75,'下沿中间的 USB-C 接口，给小车充电。插着充电线时无法开车。手柄的「状态详情 → 能源详情」可以查看充电状态。','screens-7','查看充电状态','J4'],
-  ['spare','主板 J1',151.325,157.675,'无需接线。',null,null,'J1'],
   ['climate','温湿度',137.505,139.84,'连接小车后，在首页或「环境信息」里查看小车附近的温度和湿度。小车自身发热也会影响温度读数。','screens-5','查看环境信息'],
   ['compass','罗盘',130.375,139.39,'把小车停在平地上，在手柄的「罗盘」页查看方向。附近的金属或电机可能影响指针，结果仅供参考。','screens-8','读懂罗盘'],
   ['motion','加速度',130.088,145.81,'打开「加速度」，看看小车起步、减速时曲线怎么变化。屏幕显示最近 10 秒的加速度，无法直接读出车速。','screens-9','查看加速度曲线']
@@ -228,13 +226,13 @@ function boardDrawing(id,back=false){
   const title=label+(ref&&!label.includes(ref)?' · '+ref:'');
   const xp=(x-x0)*100/w;
   return button(`<span>${i+1}</span>`,'part',key,
-   `class="pin${id==='mainboard'&&i<6?(i<3?' motor-l':' motor-r'):''}${key==='spare'||back?' unused':''}" style="left:${back?100-xp:xp}%;top:${(y-y0)*100/h}%" title="${title}" aria-label="${i+1} ${title}"`);
+   `class="pin${id==='mainboard'&&i<6?(i<3?' motor-l':' motor-r'):''}${back?' unused':''}" style="left:${back?100-xp:xp}%;top:${(y-y0)*100/h}%" title="${title}" aria-label="${i+1} ${title}"`);
  }).join('');
  return `<div class="wiring-art ${id==='mainboard'?'motor-art':''}">${boardImg(id,back)}${id==='mainboard'?motorBands:''}${pins}</div>`;
 }
 function partList(id){
  const rows=boards[id].parts;
- const groups=id==='mainboard'?[['电机接线',0,6],['电源和配件',6,13],['无需接线',13,14],['车身读数',14,17]]:[['手柄操作',0,4],['充电和电池',4,6],['声音和灯光',6,8],['无需接线',8,10]];
+ const groups=id==='mainboard'?[['电机接线',0,6],['电源和配件',6,13],['车身读数',13,16]]:[['手柄操作',0,4],['充电和电池',4,6],['声音和灯光',6,8],['无需接线',8,9]];
  return groups.map(([name,start,end])=>{
   const ids=Array.from({length:end-start},(_,i)=>start+i);
   return `<div class="part-row"><span>${name}</span><div>${ids.map(i=>{
